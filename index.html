@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Landing page canônica para consulta de logradouros e CEPs de Divinópolis - MG e guia institucional da Unidade Divinópolis da UEMG." />
+  <title>Consulta CEP Divinópolis - MG | Unidade Divinópolis UEMG</title>
+  <link rel="icon" type="image/png" href="./img/Logo sistemas.png" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <!-- CABEÇALHO INSTITUCIONAL -->
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand-group" aria-label="Início - Consulta CEP Divinópolis">
+        <img
+          src="./img/Logo sistemas.png"
+          onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2248%22 fill=%22%230f4c81%22 stroke=%22%2300b4d8%22 stroke-width=%224%22/><text x=%2250%22 y=%2258%22 font-family=%22sans-serif%22 font-size=%2232%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22>SI</text></svg>';"
+          alt="Logotipo do Curso de Bacharelado em Sistemas de Informação - UEMG Carangola"
+          class="brand-logo no-expand"
+          width="54"
+          height="54"
+          draggable="false"
+        />
+        <div class="brand-text">
+          <span class="brand-title">CEP Divinópolis • MG</span>
+          <span class="brand-subtitle">Sistemas de Informação • UEMG</span>
+        </div>
+      </a>
+
+      <nav class="header-nav" aria-label="Navegação principal">
+        <a href="#consulta" class="nav-link">Consultar CEP</a>
+        <a href="#unidade-divinopolis" class="nav-link">UEMG Divinópolis</a>
+        <a href="#atendimento-setores" class="nav-link">Setores e Horários</a>
+        <button type="button" class="nav-btn" data-modal-open="modal-sobre">Sobre o Projeto</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main id="inicio">
+    <!-- SEÇÃO HERO COM IMAGEM DA UNIDADE DIVINÓPOLIS DA UEMG -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-backdrop" aria-hidden="true">
+        <img
+          src="./img/Uemg Divinopolis.webp"
+          onerror="this.onerror=null; this.src='./assets/hero-cidade.jpg';"
+          alt=""
+          class="hero-image no-expand"
+          draggable="false"
+        />
+        <div class="hero-overlay"></div>
+      </div>
+
+      <div class="container hero-content">
+        <span class="hero-badge">Unidade Designada • Divinópolis — MG (IBGE 3122306)</span>
+        <h1 id="hero-heading">Consulta Canônica de CEPs de Divinópolis &amp; UEMG</h1>
+        <p class="hero-description">
+          Consulte logradouros, bairros e Códigos de Endereçamento Postal de
+          <strong>Divinópolis — Minas Gerais</strong>, incluindo o campus da
+          <strong>Unidade Divinópolis da UEMG</strong> na Av. Paraná (CEP <strong>35501-170</strong>),
+          além de formas de ingresso, cursos e canais de atendimento.
+        </p>
+        <div class="hero-actions">
+          <a href="#consulta" class="btn-primary">Buscar Logradouro / CEP</a>
+          <a href="#unidade-divinopolis" class="btn-outline-light">Guia UEMG Divinópolis</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ÁREA CENTRAL DE BUSCA E EXIBIÇÃO DE RESULTADOS -->
+    <section id="consulta" class="search-section" aria-labelledby="search-heading">
+      <div class="container">
+        <div class="search-card">
+          <div class="search-header">
+            <h2 id="search-heading">Busca Reativa de Logradouros em Divinópolis</h2>
+            <p>Digite <strong>3 ou mais caracteres</strong> (rua, avenida, praça, bairro ou CEP) para abrir o menu de sugestões.</p>
+          </div>
+
+          <form class="search-form" role="search" onsubmit="return false;">
+            <label for="input-logradouro" class="sr-only">Digite o nome do logradouro em Divinópolis</label>
+            <div class="autocomplete-wrapper">
+              <div class="input-box">
+                <svg class="search-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input
+                  type="text"
+                  id="input-logradouro"
+                  name="logradouro"
+                  placeholder="Ex.: Avenida Paraná, Primeiro de Junho, Rua Goiás, Praça da Catedral..."
+                  autocomplete="off"
+                  aria-autocomplete="list"
+                  aria-expanded="false"
+                  aria-controls="lista-sugestoes"
+                />
+                <button type="button" id="btn-limpar" class="clear-btn" aria-label="Limpar busca" hidden>
+                  &times;
+                </button>
+              </div>
+
+              <!-- MENU DE SUGESTÕES (AUTOCOMPLETE) -->
+              <ul
+                id="lista-sugestoes"
+                class="suggestions-list"
+                role="listbox"
+                aria-label="Sugestões de logradouros"
+                hidden
+              ></ul>
+            </div>
+
+            <div class="search-hint-bar">
+              <span id="status-busca" class="status-text" aria-live="polite">
+                Carregando base local ./data/ceps.json...
+              </span>
+              <div class="quick-tags" aria-label="Exemplos rápidos">
+                <span>Atalhos:</span>
+                <button type="button" class="tag-btn" data-quick="Paraná">Av. Paraná (Campus UEMG)</button>
+                <button type="button" class="tag-btn" data-quick="Primeiro de Junho">Av. Primeiro de Junho</button>
+                <button type="button" class="tag-btn" data-quick="Catedral">Praça da Catedral</button>
+              </div>
+            </div>
+          </form>
+
+          <!-- RESULTADO DETALHADO COM DESTAQUE VISUAL NO CEP -->
+          <article id="resultado-card" class="result-panel" aria-live="polite" hidden>
+            <div class="result-top">
+              <div>
+                <span class="result-tag" id="res-tipo">Logradouro</span>
+                <h3 id="res-logradouro" class="result-street">—</h3>
+              </div>
+
+              <div class="cep-highlight-box" aria-label="CEP em destaque">
+                <span class="cep-label">CEP</span>
+                <strong id="res-cep" class="cep-value">00000-000</strong>
+                <button type="button" id="btn-copiar-cep" class="copy-cep-btn" aria-label="Copiar CEP">
+                  Copiar CEP
+                </button>
+              </div>
+            </div>
+
+            <dl class="result-grid">
+              <div class="result-item">
+                <dt>Logradouro</dt>
+                <dd id="res-detalhe-logradouro">—</dd>
+              </div>
+              <div class="result-item">
+                <dt>Bairro</dt>
+                <dd id="res-bairro">—</dd>
+              </div>
+              <div class="result-item">
+                <dt>Localidade / UF</dt>
+                <dd id="res-localidade">Divinópolis / MG</dd>
+              </div>
+              <div class="result-item">
+                <dt>Complemento / IBGE</dt>
+                <dd id="res-complemento">—</dd>
+              </div>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESUMO DA BASE MUNICIPAL -->
+    <section id="estatisticas" class="stats-section" aria-labelledby="stats-heading">
+      <div class="container">
+        <h2 id="stats-heading" class="section-title">Base Consolidada de Divinópolis — MG</h2>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-number" id="stat-total">0</span>
+            <span class="stat-label">Total de Registros</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number" id="stat-ruas">0</span>
+            <span class="stat-label">Ruas</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number" id="stat-avenidas">0</span>
+            <span class="stat-label">Avenidas</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number" id="stat-pracas">0</span>
+            <span class="stat-label">Praças</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GUIA INSTITUCIONAL: UNIDADE DIVINÓPOLIS DA UEMG -->
+    <section id="unidade-divinopolis" class="uemg-guide-section" aria-labelledby="guide-heading">
+      <div class="container">
+        <div class="section-header-center">
+          <span class="section-pill">Instituição Pública e Gratuita • Av. Paraná — CEP 35501-170</span>
+          <h2 id="guide-heading" class="section-title">Unidade Divinópolis da UEMG</h2>
+          <p class="section-lead">
+            A Unidade Divinópolis da Universidade do Estado de Minas Gerais é uma instituição pública e gratuita
+            que concentra cursos nas áreas de <strong>Saúde, Engenharias, Exatas, Humanidades, Comunicação e Licenciaturas</strong>.
+          </p>
+        </div>
+
+        <div class="info-cards-grid">
+          <!-- CARD 1: INGRESSO E COTAS -->
+          <article class="info-card">
+            <h3>Como Ingressar e Políticas de Cotas</h3>
+            <p class="info-card-intro">
+              O acesso aos cursos da unidade ocorre sem cobrança de mensalidades por meio das modalidades descritas no portal <em>Estude na UEMG</em>:
+            </p>
+            <ul class="info-list">
+              <li>
+                <strong>Vestibular próprio e SiSU:</strong> A entrada na graduação presencial acontece pelo Vestibular anual da UEMG (com provas objetivas, redação e habilidades específicas, quando aplicável) e pelo Sistema de Seleção Unificada (SiSU), usando a nota do Enem.
+              </li>
+              <li>
+                <strong>Vagas remanescentes e EaD:</strong> Há editais periódicos para reopção de curso (transferência interna), transferência externa de outras instituições, obtenção de novo título (para já diplomados) e graduação a distância (EaD) via sistema UAB/CAPES.
+              </li>
+              <li>
+                <strong>Sistema de reserva de vagas:</strong> A universidade reserva <strong>45%</strong> das vagas para candidatos de baixa renda egressos de escola pública (incluindo pretos, pardos, indígenas, quilombolas e ciganos), <strong>5%</strong> para pessoas com deficiência (Lei Estadual nº 22.570) e <strong>20%</strong> pelo Programa de Inclusão Regional.
+              </li>
+            </ul>
+          </article>
+
+          <!-- CARD 2: PÓS-GRADUAÇÃO E PESQUISA -->
+          <article class="info-card">
+            <h3>Oferta de Pós-Graduação e Pesquisa</h3>
+            <p class="info-card-intro">
+              Além da graduação, a unidade mantém o <strong>Centro de Inovação, Extensão, Pesquisa e Pós-Graduação (CIEPP)</strong>:
+            </p>
+            <ul class="info-list">
+              <li>
+                <strong>Mestrado (stricto sensu):</strong> Ofertado na área de <em>Biociências e Saúde Humana</em>.
+              </li>
+              <li>
+                <strong>Especializações (lato sensu):</strong> Histórico de oferta de cursos como Gestão em Saúde, Gestão e Projetos de Patrimônio Cultural, Psicopedagogia Clínica e Institucional, Engenharia de Segurança do Trabalho, Musculação e Hipertrofia, Psicologia Clínica e Psicologia do Trânsito.
+              </li>
+              <li>
+                <strong>Contato do CIEPP / Pós-graduação:</strong> E-mail <a href="mailto:posgraduacao.divinopolis@uemg.br">posgraduacao.divinopolis@uemg.br</a> e telefone <strong>(37) 3229-3594</strong>.
+              </li>
+            </ul>
+          </article>
+
+          <!-- CARD 3: INFRAESTRUTURA E SERVIÇOS -->
+          <article class="info-card">
+            <h3>Infraestrutura do Campus e Serviços à Comunidade</h3>
+            <p class="info-card-intro">
+              O campus da Av. Paraná é dividido em blocos numerados que abrigam salas de aula, órgãos administrativos e espaços de prática:
+            </p>
+            <ul class="info-list">
+              <li>
+                <strong>Biblioteca e salas de estudo:</strong> Integrada ao Sistema de Bibliotecas da UEMG (SiBi), oferece acervo físico, empréstimos, acesso ao Portal CAPES, bibliotecas digitais e normas ABNT.
+              </li>
+              <li>
+                <strong>Laboratórios especializados:</strong> Estruturas para Anatomia Humana, Microbiologia, Microscopia, Fisiologia, Química, Física, Engenharia da Computação, Informática, Ginástica/Dança e a Agência Experimental de Comunicação (3 Mil e Um).
+              </li>
+              <li>
+                <strong>Serviço-Escola de Psicologia (Sepsi):</strong> Localizado no Bloco 5 (salas 522 e 523), presta atendimento gratuito à comunidade interna e externa (a partir de 13 anos) com psicoterapia, plantão psicológico e orientação profissional — <a href="mailto:sepsi.divinopolis@uemg.br">sepsi.divinopolis@uemg.br</a> ou telefone <strong>(37) 3229-3589</strong>.
+              </li>
+              <li>
+                <strong>Apoio estudantil e esportes:</strong> Conta com quadra poliesportiva, teatro de arena, brinquedoteca, Diretório Acadêmico e o Núcleo de Apoio ao Estudante (NAE), que gerencia programas de assistência estudantil (como o PEAES).
+              </li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- TABELA DE SETORES E HORÁRIOS -->
+        <div id="atendimento-setores" class="sectors-wrapper">
+          <div class="sectors-header">
+            <h3>Mapa de Setores e Atendimento (Horários Completos)</h3>
+            <p>Conforme a página oficial de <em>Canais de Comunicação – Divinópolis</em>, o funcionamento administrativo segue a tabela abaixo:</p>
+          </div>
+
+          <div class="table-responsive">
+            <table class="sectors-table">
+              <thead>
+                <tr>
+                  <th scope="col">Setor</th>
+                  <th scope="col">Localização</th>
+                  <th scope="col">Horário de Atendimento</th>
+                  <th scope="col">Contatos</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Secretaria Acadêmica e Protocolo</strong></td>
+                  <td>Bloco 4, sala 414</td>
+                  <td>Seg. a sex., 8h às 21h</td>
+                  <td>
+                    <a href="mailto:secretaria.divinopolis@uemg.br">secretaria.divinopolis@uemg.br</a><br />
+                    <a href="mailto:protocolo.divinopolis@uemg.br">protocolo.divinopolis@uemg.br</a><br />
+                    WhatsApp: (31) 99496-0204
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Expedição de Diplomas</strong></td>
+                  <td>Bloco 4, sala 414</td>
+                  <td>Seg. a sex., 8h às 12h e 13h às 17h</td>
+                  <td><a href="mailto:diplomas.divinopolis@uemg.br">diplomas.divinopolis@uemg.br</a></td>
+                </tr>
+                <tr>
+                  <td><strong>Diretoria / Vice-Diretoria</strong></td>
+                  <td>Bloco 3, sala 302</td>
+                  <td>Seg. a sex., 8h às 21h</td>
+                  <td>
+                    <a href="mailto:diretoria.divinopolis@uemg.br">diretoria.divinopolis@uemg.br</a><br />
+                    <a href="mailto:vicediretoria.divinopolis@uemg.br">vicediretoria.divinopolis@uemg.br</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Núcleo de Apoio ao Estudante (NAE)</strong></td>
+                  <td>Bloco 7, salas 703 a 705</td>
+                  <td>Seg. e ter., 8h às 17h; qua. a sex., 8h às 19h</td>
+                  <td><a href="mailto:nae.divinopolis@uemg.br">nae.divinopolis@uemg.br</a></td>
+                </tr>
+                <tr>
+                  <td><strong>Núcleo de Estágio</strong></td>
+                  <td>Bloco 2, sala 201</td>
+                  <td>Seg. a sex., 8h30 às 12h e 13h às 20h</td>
+                  <td>
+                    <a href="mailto:nucleoestagio.divinopolis@uemg.br">nucleoestagio.divinopolis@uemg.br</a><br />
+                    WhatsApp: (37) 99103-8624
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Infraestrutura e Manutenção</strong></td>
+                  <td>Bloco 3, sala 304</td>
+                  <td>Seg. a sex., 7h às 17h</td>
+                  <td>
+                    <a href="mailto:infraestrutura.divinopolis@uemg.br">infraestrutura.divinopolis@uemg.br</a><br />
+                    <a href="mailto:manutencao.divinopolis@uemg.br">manutencao.divinopolis@uemg.br</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Gestão de Pessoas</strong></td>
+                  <td>Bloco 3, sala 301</td>
+                  <td>Seg. a sex., 8h às 12h e 13h às 17h</td>
+                  <td><a href="mailto:gestaopessoas.divinopolis@uemg.br">gestaopessoas.divinopolis@uemg.br</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="sectors-note">
+            <strong>Nota:</strong> Ao enviar e-mail ou mensagem para a Secretaria Acadêmica ou Protocolo, a unidade solicita informar
+            <strong>nome completo, número de matrícula, curso, período e a demanda</strong>.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- RODAPÉ INSTITUCIONAL -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div class="footer-logos">
+        <img
+          src="./img/Logo sistemas.png"
+          onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2248%22 fill=%22%230f4c81%22 stroke=%22%2300b4d8%22 stroke-width=%224%22/><text x=%2250%22 y=%2258%22 font-family=%22sans-serif%22 font-size=%2232%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22>SI</text></svg>';"
+          alt="Logotipo do Curso de Sistemas de Informação - UEMG Carangola"
+          class="footer-logo-si no-expand"
+          width="52"
+          height="52"
+          draggable="false"
+        />
+        <a
+          href="https://uemg.br/unidade-carangola"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="uemg-link"
+          aria-label="Site oficial da UEMG Unidade Carangola (abre em nova aba)"
+        >
+          <img
+            src="./img/logo_uemg_2.jpg"
+            onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2248%22 fill=%22%23090c12%22 stroke=%22%23e11d48%22 stroke-width=%224%22/><text x=%2250%22 y=%2258%22 font-family=%22sans-serif%22 font-size=%2224%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22>UEMG</text></svg>';"
+            alt="Logotipo da UEMG Unidade Carangola"
+            class="footer-logo-uemg no-expand"
+            width="52"
+            height="52"
+            draggable="false"
+          />
+          <span>UEMG Unidade Carangola</span>
+        </a>
+      </div>
+
+      <nav class="footer-links" aria-label="Informações institucionais">
+        <button type="button" class="footer-modal-btn" data-modal-open="modal-sobre">Sobre</button>
+        <button type="button" class="footer-modal-btn" data-modal-open="modal-termos">Termos de Uso</button>
+        <button type="button" class="footer-modal-btn" data-modal-open="modal-privacidade">Privacidade</button>
+      </nav>
+
+      <p class="footer-copy">
+        &copy; 2026 • Bacharelado em Sistemas de Informação (2º Período) — UEMG Carangola • Município atendido: Divinópolis/MG.
+      </p>
+
+      <div class="footer-developer">
+        <img
+          src="./img/Desenvolvedo Antônio.jpeg"
+          onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2248%22 fill=%22%231e293b%22 stroke=%22%2300b4d8%22 stroke-width=%224%22/><text x=%2250%22 y=%2258%22 font-family=%22sans-serif%22 font-size=%2228%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22>AT</text></svg>';"
+          alt="Foto do desenvolvedor Antônio Theodoro Da Cunha Netto"
+          class="dev-avatar no-expand"
+          width="46"
+          height="46"
+          draggable="false"
+        />
+        <div class="dev-info">
+          <span>Desenvolvido por <strong>Antônio Theodoro Da Cunha Netto</strong></span>
+          <div class="dev-links">
+            <a href="https://github.com/AntonioNett0Ti" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <span>•</span>
+            <a href="https://lnkd.in/p/djSkmKTE" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL: SOBRE -->
+  <div id="modal-sobre" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-sobre" hidden>
+    <div class="modal-dialog">
+      <header class="modal-header">
+        <h2 id="titulo-modal-sobre">Sobre o Projeto</h2>
+        <button type="button" class="modal-close" data-modal-close aria-label="Fechar modal Sobre">&times;</button>
+      </header>
+      <div class="modal-body">
+        <p>
+          <strong>Sobre o Projeto:</strong> Esta landing page foi desenvolvida como atividade prática da disciplina de
+          <strong>Programação 2</strong> do curso de <strong>Bacharelado em Sistemas de Informação</strong> da
+          <strong>Universidade do Estado de Minas Gerais (UEMG) — Unidade Acadêmica de Carangola</strong> (2º Período),
+          com finalidade pedagógica de manipulação de JSON local via Fetch API, HTML5 semântico, CSS3 puro e JavaScript
+          Vanilla para consulta de logradouros e CEPs de <strong>Divinópolis — MG</strong>, complementada por informações
+          institucionais da Unidade Divinópolis da UEMG.
+        </p>
+
+        <h3>Equipe de Desenvolvimento</h3>
+        <div class="dev-modal-card">
+          <img
+            src="./img/Desenvolvedo Antônio.jpeg"
+            onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2248%22 fill=%22%231e293b%22 stroke=%22%230f4c81%22 stroke-width=%224%22/><text x=%2250%22 y=%2258%22 font-family=%22sans-serif%22 font-size=%2228%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22>AT</text></svg>';"
+            alt="Foto de Antônio Theodoro Da Cunha Netto"
+            class="dev-modal-photo no-expand"
+            width="56"
+            height="56"
+            draggable="false"
+          />
+          <div>
+            <strong>Antônio Theodoro Da Cunha Netto</strong><br />
+            <a href="https://github.com/AntonioNett0Ti" target="_blank" rel="noopener noreferrer">GitHub</a> |
+            <a href="https://lnkd.in/p/djSkmKTE" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+
+        <div class="ai-transparency-box">
+          <h3>Nota de Transparência sobre o Uso de IA</h3>
+          <p>
+            Em consonância com os princípios de integridade acadêmica e transparência tecnológica, declara-se que ferramentas
+            de Inteligência Artificial generativa <strong>foram utilizadas</strong> durante o desenvolvimento deste projeto.
+            Foram aplicadas como suporte na estruturação semântica inicial, na depuração de expressões regulares e normalização
+            textual do JavaScript e na revisão sintática da responsividade CSS, sendo toda a arquitetura, consolidação da base
+            de dados de Divinópolis, lógica de negócios e validação final concebidas e auditadas pelo autor.
+          </p>
+        </div>
+      </div>
+      <footer class="modal-footer">
+        <button type="button" class="btn-secondary" data-modal-close>Fechar</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- MODAL: TERMOS DE USO -->
+  <div id="modal-termos" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-termos" hidden>
+    <div class="modal-dialog">
+      <header class="modal-header">
+        <h2 id="titulo-modal-termos">Termos de Uso</h2>
+        <button type="button" class="modal-close" data-modal-close aria-label="Fechar modal Termos de Uso">&times;</button>
+      </header>
+      <div class="modal-body">
+        <ol class="legal-list">
+          <li>
+            <strong>Finalidade Acadêmica:</strong> Esta aplicação web possui finalidade exclusivamente didática e pedagógica,
+            vinculada às atividades formativas da UEMG Unidade Carangola.
+          </li>
+          <li>
+            <strong>Natureza dos Dados:</strong> As informações de logradouros e Códigos de Endereçamento Postal (CEP) foram
+            extraídas de bases públicas (ViaCEP) e os dados institucionais da Unidade Divinópolis baseiam-se nos canais
+            oficiais da UEMG, sendo apresentados em caráter meramente informativo.
+          </li>
+          <li>
+            <strong>Isenção de Responsabilidade:</strong> Os autores e a instituição não se responsabilizam por eventuais
+            divergências cadastrais perante a Empresa Brasileira de Correios e Telégrafos ou alterações de horários
+            administrativos sem aviso prévio.
+          </li>
+        </ol>
+      </div>
+      <footer class="modal-footer">
+        <button type="button" class="btn-secondary" data-modal-close>Fechar</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- MODAL: PRIVACIDADE -->
+  <div id="modal-privacidade" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-privacidade" hidden>
+    <div class="modal-dialog">
+      <header class="modal-header">
+        <h2 id="titulo-modal-privacidade">Política de Privacidade</h2>
+        <button type="button" class="modal-close" data-modal-close aria-label="Fechar modal Privacidade">&times;</button>
+      </header>
+      <div class="modal-body">
+        <ol class="legal-list">
+          <li>
+            <strong>Não Coleta de Dados Pessoais:</strong> Esta landing page não coleta, não solicita, não processa e não
+            armazena quaisquer dados de identificação pessoal, cookies de rastreamento ou dados sensíveis dos visitantes.
+          </li>
+          <li>
+            <strong>Execução Local:</strong> As consultas aos logradouros e CEPs são filtradas localmente na memória do
+            navegador do usuário a partir de um arquivo estático (<code>./data/ceps.json</code>), inexistindo comunicação de
+            telemetria com servidores de rastreamento externos.
+          </li>
+          <li>
+            <strong>Conformidade:</strong> Esta aplicação segue os princípios fundamentais da Lei Geral de Proteção de Dados
+            Pessoais (LGPD — Lei Federal nº 13.709/2018), pautando-se na minimização absoluta de dados e na transparência.
+          </li>
+        </ol>
+      </div>
+      <footer class="modal-footer">
+        <button type="button" class="btn-secondary" data-modal-close>Fechar</button>
+      </footer>
+    </div>
+  </div>
+
+  <script src="./js/app.js"></script>
+</body>
+</html>

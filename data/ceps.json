@@ -1,0 +1,442 @@
+[
+  {
+    "cep": "35500-001",
+    "logradouro": "Avenida Primeiro de Junho",
+    "complemento": "até 499/500",
+    "bairro": "Centro",
+    "localidade": "Divinópolis",
+    "uf": "MG",
+    "ibge": "3122306",
+    "ddd": "37"
+  },
+  {
+    "cep": "35500-002",
+    "logradouro": "Avenida Primeiro de Junho",
+    "complemento": "de 501/502 ao fim",
+    "bairro": "Centro",
+    "localidade": "Divinópolis",
+    "uf": "MG",
+    "ibge": "3122306",
+    "ddd": "37"
+  },
+  {
+    "cep": "35500-003",
+    "logradouro": "Avenida Antônio Olímpio de Morais",
+    "complemento": "até 599/600",
+    "bairro": "Centro",
+    "localidade": "Divinópolis",
+    "uf": "MG",
+    "ibge": "3122306",
+    "ddd": "37"
+  },
+  {
+    "cep": "35500-005",
+    "logradouro": "Avenida Getúlio Vargas",
+    "complemento": "até 699/700",
+    "bairro": "Centro",
+    "localidade": "Divinópolis",
+    "uf": "MG",
+    "ibge": "3122306",
+    "ddd": "37"
+  },
+  {
+    "cep": "35500-007",
+    "logradouro": "Avenida Sete de Setembro",
+    "complemento": "até 899/900",
+    "bairro": "Centro",
+    "localidade": "Divinópolis",
+    "uf": "MG",
+    "ibge": "3122306",
+    "ddd": "37"
+  },
+  {
+    "cep": "35500-009",
+    "logradouro": "Avenida 21 de Abril",
+    "complemento": "até 799/800",
+    "bairro": "Centro",
+    "localidade": "Divinópolis",
+    "uf": "MG",
+    "ibge": "3122306",
+    "ddd": "37"
+  },
+  {
+    "cep": "35500-011",
+    "logradouro": "Rua Goiás",
+    "complemento": "até 799/800",
+    "bairro": "Centro",
+    "localidade": "Divinópolis",
+    "uf": "MG",
+    "ibge": "3122306",
+    "ddd": "37"
+  },
+  {
+    "cep": "35500-012",
+    "logradouro": "Rua Goiás",
+    "complemento": "de 801/802 a 1499/1500",
+    "bairro": "Centro",
+    "localidade": "Divinópolis",
+    "uf": "MG",
+    "ibge": "3122306",
+    "ddd": "37"
+  },
+  {
+    "cep": "35500-013",
+    "logradouro": "Rua São Paulo",
+    "complemento": "até 699/700",
+    "bairro": "Centro",
+    "localidade": "Divinópolis",
+    "uf": "MG",
+    "ibge": "3122306",
+    "ddd": "37"
+  },
+  {
+    "cep": "35500-015",
+    "logradouro": "Rua Rio de Janeiro",
+    "complemento": "até 699/700",
+    "bairro": "Centro",
+    "localidade": "Divinópolis",
+    "uf": "MG",
+    "ibge": "3122306",
+    "ddd": "37"
+  },
+  {
+    "cep": "35500-017",
+    "logradouro": "Rua Minas Gerais",
+    "complemento": "até 699/700",
+    "bairro": "Centro",
+    "localidade": "Divinópolis",
+    "uf": "MG",
+    "ibge": "3122306",
+    "ddd": "37"
+  },
+  {
+    "cep": "35500-019",
+    "logradouro": "Rua Espírito Santo",
+    "complemento": "até 599/600",
+    "bairro": "Centro",
+    "localidade": "Divinópolis",
+    "uf": "MG",
+    "ibge": "3122306",
+    "ddd": "37"
+  },
+  {
+    "cep": "35500-021",
+    "logradouro": "Rua Bahia",
+    "complemento": "até 599/600",
+    "bairro": "Centro",
+    "localidade": "Divinópolis",
+    "uf": "MG",
+    "ibge": "3122306",
+    "ddd": "37"
+  },
+  {
+    "cep": "35500-023",
+    "logradouro": "Rua Pernambuco",
+    "complemento": "até 699/700",
+    "bairro": "Centro",
+    "localidade": "Divinópolis",
+    "uf": "MG",
+    "ibge": "3122306",
+    "ddd": "37"
+  },
+  {
+    "cep": "35500-025",
+    "logradouro": "Rua Sergipe",
+    "complemento": "até 599/600",
+    "bairro": "Centro",
+    "localidade": "Divinópolis",
+    "uf": "MG",
+    "ibge": "3122306",
+    "ddd": "37"
+  },
+  {
+    "cep": "35500-027",
+    "logradouro": "Rua Maranhão",
+    "complemento": "até 599/600",
+    "bairro": "Centro",
+    "localidade": "Divinópolis",
+    "uf": "MG",
+    "ibge": "3122306",
+    "ddd": "37"
+  },
+  {
+    "cep": "35500-029",
+    "logradouro": "Rua Ceará",
+    "complemento": "até 599/600",
+    "bairro": "Centro",
+    "localidade": "Divinópolis",
+    "uf": "MG",
+    "ibge": "3122306",
+    "ddd": "37"
+  },
+  {
+    "cep": "35500-031",
+    "logradouro": "Rua Piauí",
+    "complemento": "até 599/600",
+    "bairro": "Centro",
+    "localidade": "Divinópolis",
+    "uf": "MG",
+    "ibge": "3122306",
+    "ddd": "37"
+  },
+  {
+    "cep": "35500-033",
+    "logradouro": "Rua Amazonas",
+    "complemento": "até 599/600",
+    "bairro": "Centro",
+    "localidade": "Divinópolis",
+    "uf": "MG",
+    "ibge": "3122306",
+    "ddd": "37"
+  },
+  {
+    "cep": "35500-035",
+    "logradouro": "Rua Pará",
+    "complemento": "até 599/600",
+    "bairro": "Centro",
+    "localidade": "Divinópolis",
+    "uf": "MG",
+    "ibge": "3122306",
+    "ddd": "37"
+  },
+  {
+    "cep": "35500-037",
+    "logradouro": "Rua Mato Grosso",
+    "complemento": "até 599/600",
+    "bairro": "Centro",
+    "localidade": "Divinópolis",
+    "uf": "MG",
+    "ibge": "3122306",
+    "ddd": "37"
+  },
+  {
+    "cep": "35500-039",
+    "logradouro": "Rua Santa Catarina",
+    "complemento": "até 599/600",
+    "bairro": "Centro",
+    "localidade": "Divinópolis",
+    "uf": "MG",
+    "ibge": "3122306",
+    "ddd": "37"
+  },
+  {
+    "cep": "35500-041",
+    "logradouro": "Rua Rio Grande do Sul",
+    "complemento": "até 699/700",
+    "bairro": "Centro",
+    "localidade": "Divinópolis",
+    "uf": "MG",
+    "ibge": "3122306",
+    "ddd": "37"
+  },
+  {
+    "cep": "35500-044",
+    "logradouro": "Praça Dom Cristiano",
+    "complemento": "Praça da Catedral",
+    "bairro": "Centro",
+    "localidade": "Divinópolis",
+    "uf": "MG",
+    "ibge": "3122306",
+    "ddd": "37"
+  },
+  {
+    "cep": "35500-046",
+    "logradouro": "Praça Governador Benedito Valadares",
+    "complemento": "Praça do Santuário",
+    "bairro": "Centro",
+    "localidade": "Divinópolis",
+    "uf": "MG",
+    "ibge": "3122306",
+    "ddd": "37"
+  },
+  {
+    "cep": "35500-048",
+    "logradouro": "Praça Candidés",
+    "complemento": "",
+    "bairro": "Centro",
+    "localidade": "Divinópolis",
+    "uf": "MG",
+    "ibge": "3122306",
+    "ddd": "37"
+  },
+  {
+    "cep": "35500-052",
+    "logradouro": "Praça da Bandeira",
+    "complemento": "",
+    "bairro": "Centro",
+    "localidade": "Divinópolis",
+    "uf": "MG",
+    "ibge": "3122306",
+    "ddd": "37"
+  },
+  {
+    "cep": "35500-064",
+    "logradouro": "Rua Coronel João Notini",
+    "complemento": "",
+    "bairro": "Centro",
+    "localidade": "Divinópolis",
+    "uf": "MG",
+    "ibge": "3122306",
+    "ddd": "37"
+  },
+  {
+    "cep": "35500-070",
+    "logradouro": "Rua Pitangui",
+    "complemento": "até 699/700",
+    "bairro": "Bom Pastor",
+    "localidade": "Divinópolis",
+    "uf": "MG",
+    "ibge": "3122306",
+    "ddd": "37"
+  },
+  {
+    "cep": "35500-110",
+    "logradouro": "Avenida Divino Espírito Santo",
+    "complemento": "",
+    "bairro": "Santo Antônio",
+    "localidade": "Divinópolis",
+    "uf": "MG",
+    "ibge": "3122306",
+    "ddd": "37"
+  },
+  {
+    "cep": "35500-170",
+    "logradouro": "Rua Bananal",
+    "complemento": "",
+    "bairro": "Vila Belo Horizonte",
+    "localidade": "Divinópolis",
+    "uf": "MG",
+    "ibge": "3122306",
+    "ddd": "37"
+  },
+  {
+    "cep": "35500-284",
+    "logradouro": "Avenida Juscelino Kubitschek",
+    "complemento": "",
+    "bairro": "Santa Clara",
+    "localidade": "Divinópolis",
+    "uf": "MG",
+    "ibge": "3122306",
+    "ddd": "37"
+  },
+  {
+    "cep": "35501-001",
+    "logradouro": "Avenida Paraná",
+    "complemento": "até 1499/1500",
+    "bairro": "São José",
+    "localidade": "Divinópolis",
+    "uf": "MG",
+    "ibge": "3122306",
+    "ddd": "37"
+  },
+  {
+    "cep": "35501-170",
+    "logradouro": "Avenida Paraná",
+    "complemento": "de 2501/2502 ao fim (Campus UEMG Divinópolis)",
+    "bairro": "Jardim Belvedere I",
+    "localidade": "Divinópolis",
+    "uf": "MG",
+    "ibge": "3122306",
+    "ddd": "37"
+  },
+  {
+    "cep": "35501-034",
+    "logradouro": "Rua Castro Alves",
+    "complemento": "",
+    "bairro": "São José",
+    "localidade": "Divinópolis",
+    "uf": "MG",
+    "ibge": "3122306",
+    "ddd": "37"
+  },
+  {
+    "cep": "35501-118",
+    "logradouro": "Praça Nossa Senhora Aparecida",
+    "complemento": "",
+    "bairro": "Bom Pastor",
+    "localidade": "Divinópolis",
+    "uf": "MG",
+    "ibge": "3122306",
+    "ddd": "37"
+  },
+  {
+    "cep": "35501-246",
+    "logradouro": "Rua Duarte",
+    "complemento": "",
+    "bairro": "Jardim Belvedere",
+    "localidade": "Divinópolis",
+    "uf": "MG",
+    "ibge": "3122306",
+    "ddd": "37"
+  },
+  {
+    "cep": "35501-390",
+    "logradouro": "Avenida Autorama",
+    "complemento": "",
+    "bairro": "Santa Rosa",
+    "localidade": "Divinópolis",
+    "uf": "MG",
+    "ibge": "3122306",
+    "ddd": "37"
+  },
+  {
+    "cep": "35502-001",
+    "logradouro": "Rua Carbonita",
+    "complemento": "",
+    "bairro": "Niterói",
+    "localidade": "Divinópolis",
+    "uf": "MG",
+    "ibge": "3122306",
+    "ddd": "37"
+  },
+  {
+    "cep": "35502-074",
+    "logradouro": "Praça Elizeu Zica",
+    "complemento": "",
+    "bairro": "Niterói",
+    "localidade": "Divinópolis",
+    "uf": "MG",
+    "ibge": "3122306",
+    "ddd": "37"
+  },
+  {
+    "cep": "35502-180",
+    "logradouro": "Avenida Amazonas",
+    "complemento": "",
+    "bairro": "Catalão",
+    "localidade": "Divinópolis",
+    "uf": "MG",
+    "ibge": "3122306",
+    "ddd": "37"
+  },
+  {
+    "cep": "35502-634",
+    "logradouro": "Rua Bom Sucesso",
+    "complemento": "",
+    "bairro": "Interlagos",
+    "localidade": "Divinópolis",
+    "uf": "MG",
+    "ibge": "3122306",
+    "ddd": "37"
+  },
+  {
+    "cep": "35504-000",
+    "logradouro": "Avenida Magalhães Pinto",
+    "complemento": "",
+    "bairro": "Niterói",
+    "localidade": "Divinópolis",
+    "uf": "MG",
+    "ibge": "3122306",
+    "ddd": "37"
+  },
+  {
+    "cep": "35504-210",
+    "logradouro": "Rua Frei Leão",
+    "complemento": "",
+    "bairro": "Porto Velho",
+    "localidade": "Divinópolis",
+    "uf": "MG",
+    "ibge": "3122306",
+    "ddd": "37"
+  }
+]
